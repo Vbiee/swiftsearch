@@ -47,18 +47,7 @@ namespace std
 {
 	typedef basic_string<TCHAR> tstring;
 	template<class> struct is_scalar;
-#if defined(_CPPLIB_VER) && 600 <= _CPPLIB_VER
-#ifdef _XMEMORY_
-	template<class T1, class T2> struct is_scalar<std::pair<T1, T2> > :
-		integral_constant<bool, is_pod<T1>::value && is_pod<T2>::value>{};
-	template<class T1, class T2, class _Diff, class _Valty>
-	inline void _Uninit_def_fill_n(std::pair<T1, T2> *_First, _Diff _Count,
-		_Wrap_alloc<allocator<std::pair<T1, T2> > >&, _Valty *, _Scalar_ptr_iterator_tag)
-	{
-		_Fill_n(_First, _Count, _Valty());
-	}
-#endif
-#else
+#if !defined(_CPPLIB_VER) || _CPPLIB_VER < 600
 	template<class T> struct is_pod {
 		static bool const value = __is_pod(T);
 	};

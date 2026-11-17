@@ -6,3 +6,82 @@ Release/*
 *.opensdf
 *.sdf
 
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files (Mono Auto Generated)
+mono_crash.*
+
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+
+# Folder config file
+Desktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+# VS Code directories
+.vscode/
+.vs/
+
+# Visual Studio directories
+*_i.c
+*_p.c
+*.ncb
+*.sdf
+*.opensdf
+*.suo
+*.sln.docstates
+*.pdb
+*.idb
+*.ipch/
+*.pch
+*.cer
+*.log
+*.sys
+*.obj
+*.tlog
+*.inf
+*\Win7Debug\
+*\Win7Release\
+*\x64\
+*\Debug\
+*\Release\
+*\Win7Debug
+*\Win7Release
+*\x64
+*\Debug
+*\Release
+*\ipch\
+# Windows Installer files
+*.cab
+*.msi
+*.msm
+*.msp
+
+# Windows shortcuts
+*.lnk
+
+.idea/
+*.dll
+*.exe
+*.sys
+*.ipch
+*.ilk
+*.exp
+*.aps
+*.tlb
+*.res
+*.lib
+# Third_party lib
+External*/
+**/out/
+**/build/
+*.a
+.claude/

@@ -19,6 +19,7 @@
 #define strncpy_s(a, b, c, d) strncpy(a, c, d)
 #define wcsncpy_s(a, b, c, d) wcsncpy(a, c, d)
 #define vswprintf_s(a, b, c, d) _vstprintf(a, c, d)
+#define vsprintf_s(a, b, c, d) vsprintf(a, c, d)
 #define strcat_s(a, b, c) strcat(a, c)
 #define ATL_CRT_ERRORCHECK(A) ((A), 0)
 #endif
@@ -97,6 +98,16 @@ extern WTL::CAppModule _Module;
 #include <atlctrlx.h>
 #include <atltheme.h>
 
+// WTL 10 moved CRect/CSize/CPoint to global namespace and CString to ATL namespace.
+// Bring them into the WTL namespace for source compatibility with WTL 9.
+namespace WTL {
+	using ::CRect;
+	using ::CSize;
+	using ::CPoint;
+	using ATL::CString;
+	using ATL::CStringA;
+	using ATL::CStringW;
+}
 
 #if defined(__STDC_WANT_SECURE_LIB__) && !__STDC_WANT_SECURE_LIB__
 #if !(defined(_MSC_VER) && _MSC_VER <= 1400)
@@ -114,6 +125,7 @@ extern WTL::CAppModule _Module;
 #undef strncpy_s
 #undef wcsncpy_s
 #undef vswprintf_s
+#undef vsprintf_s
 #undef strcat_s
 #undef ATL_CRT_ERRORCHECK
 #endif
